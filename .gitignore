@@ -1,0 +1,53 @@
+# ==============================================================================
+# Kaggle Competition Data & Artifacts (DO NOT REDISTRIBUTE UNDER KAGGLE RULES)
+# ==============================================================================
+tasks.jsonl
+*.jsonl
+data/
+embeddings/
+graphs/
+snapshots/
+wheels/
+*.npz
+*.tgz
+*.tar.gz
+*.whl
+
+# ==============================================================================
+# Model Weights & LoRA Adapters (Exceeds GitHub size limits)
+# ==============================================================================
+adapters/*/*.safetensors
+*.safetensors
+*.bin
+*.pt
+*.pth
+weights/
+
+# ==============================================================================
+# Python Runtime & Caches
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv/
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==============================================================================
+# Testing & IDE Artifacts
+# ==============================================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+*.swp
+*.swo
