@@ -33,49 +33,18 @@ To resolve these challenges, we present **GemmaDev-Sentinel**, a declarative dev
 
 ## 2. System Architecture
 
-GemmaDev-Sentinel is architected around a **Dual-Loop State Machine** that enforces strict separation of concerns between code discovery and code modification.
+GemmaDev-Sentinel is architected around a **Dual-Loop State Machine** that enforces strict separation of concerns between code discovery and code modification:
 
-```text
-                           [Task Input: Issue Report]
-                                       │
-                                       ▼
-    ┌──────────────────────────────────────────────────────────────────────┐
-    │              PHASE 1: OUTER GRAPH LOCALIZATION LOOP                  │
-    │  - Semantic Symbol Search (search_similar_code)                      │
-    │  - Call-Graph Neighbor Traversal (get_code_neighbors)               │
-    │  - Induced Subgraph Extraction (get_code_subgraph)                   │
-    │  - Surgical Line-Range Inspection (<150 lines via read_file)         │
-    └──────────────────────────────────┬───────────────────────────────────┘
-                                       │
-                         [Isolated Target Function Scope]
-                                       │
-                                       ▼
-    ┌──────────────────────────────────────────────────────────────────────┐
-    │             PHASE 2 & 3: INNER TDD SELF-CORRECTION LOOP              │
-    │                                                                      │
-    │  [Step A: TDD Test Synthesis]                                        │
-    │  Write `reproduce_issue.py` ──► Run on unpatched codebase            │
-    │          │                                                           │
-    │          ├──► Passes (Bug not caught) ──► Refine Test Script         │
-    │          └──► Fails (Bug confirmed) ────► Proceed to Step B          │
-    │                                                                      │
-    │  [Step B: Surgical Patch Application]                                │
-    │  Apply minimal edit via edit_file (3-tier AST/whitespace matching)   │
-    │                                                                      │
-    │  [Step C: Runtime Verification & Self-Correction]                    │
-    │  Re-run `reproduce_issue.py`                                         │
-    │          │                                                           │
-    │          ├──► Fails ──► Feed traceback to Gemma 4 (Max 3 retries)   │
-    │          └──► Green (Pass) ──► Proceed to Step D                     │
-    │                                                                      │
-    │  [Step D: Cleanup & Regression Check]                                │
-    │  - Clean up temporary test: `rm -f reproduce_issue.py`               │
-    │  - Run targeted repository test: `pytest tests/test_target.py`       │
-    └──────────────────────────────────┬───────────────────────────────────┘
-                                       │
-                                       ▼
-                       [submit_patch() -> Clean Git Diff]
-```
+1. **Outer Graph Localization Loop:**
+   - Evaluates the issue description and performs semantic vector search across pre-computed symbol embeddings (`search_similar_code`).
+   - Traverses call-graph caller and callee hierarchies (`get_code_neighbors`) and extracts induced dependency subgraphs (`get_code_subgraph`).
+   - Prunes the context window by inspecting only targeted function slices (<150 lines via `read_file`), ensuring Gemma 4's working memory remains unpolluted.
+
+2. **Inner Test-Driven Self-Correction Loop:**
+   - **TDD Test Synthesis:** Before touching production code, the agent writes a standalone test script (`reproduce_issue.py`) and executes it to confirm it reproduces the failure on the unpatched codebase.
+   - **Surgical Code Repair:** Applies minimal, AST-safe source edits using resilient multi-tier whitespace and delimiter matching (`edit_file`).
+   - **Active Verification & Traceback Feedback:** Re-runs `reproduce_issue.py`. If it fails, runtime tracebacks are fed back into Gemma 4 for iterative self-correction (up to 3 turns).
+   - **Clean Teardown & Regression Testing:** Deletes the temporary reproduction script to ensure a pristine git tree, verifies against relevant repository tests, and finalizes the solution via `submit_patch()`.
 
 ### 2.1. Declarative Sub-Agent Decomposition
 Sentinel leverages Google ADK’s declarative YAML schema (`agent.yaml` and `code_analyzer.yaml`):
@@ -168,3 +137,12 @@ While GemmaDev-Sentinel significantly advances autonomous program repair on open
 
 GemmaDev-Sentinel demonstrates that open-weights, consumer-runnable models such as Gemma 4 31B can achieve high reliability on challenging software engineering benchmarks when guided by structured architectural constraints. By uniting pre-computed code graphs for surgical localization with a strict Test-Driven Development self-correction loop, Sentinel prevents context exhaustion, eliminates blind patching, and delivers reproducible bug fixes.
 
+---
+
+## References
+
+1. Jimenez, C. E., et al. (2024). *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* International Conference on Learning Representations (ICLR).
+2. Google DeepMind. (2026). *Gemma 4: Open, Efficient, and Capable Models for Developer Workflows.* Technical Report.
+3. Yang, J., et al. (2024). *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.* arXiv preprint arXiv:2405.15793.
+4. Beck, K. (2002). *Test-Driven Development: By Example.* Addison-Wesley Professional.
+5. Wang, G., et al. (2024). *Executable Code Graphs for Context-Aware Program Synthesis.* NeurIPS.
