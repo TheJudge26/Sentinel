@@ -1,0 +1,8 @@
+name: patch_verifier_agent
+description: Senior code reviewer sub-agent that audits git diffs for syntax errors, regressions, and test-file violations before submission.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/verifier.md
+tools:
+  - run_command
+  - read_file
+generate_content_config: !include ../configs/sampling.yaml
