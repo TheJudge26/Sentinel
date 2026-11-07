@@ -117,11 +117,11 @@ python sentinel_cli.py bot <owner/repo> <issue_number>
 
 ## Competitions & Deliverables
 
-1. **[Google - The Gemma 4 Developer Agent Competition ($65,000 Prize Pool)](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview):**
+1. **[Google - The Gemma 4 Developer Agent Competition ](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview):**
    - Main Agent Track evaluating autonomous repository-level program repair on 4x NVIDIA L4 GPUs.
    - Submission Package: `submission.zip` (compiled and verified via `python sentinel_cli.py pack`).
    - Fully compliant with Google ADK declarative YAML specifications and `< 3 GiB` limits.
-2. **[Google - The Gemma 4 Developer Agent Paper Track ($35,000 Prize Pool)](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper):**
+2. **[Google - The Gemma 4 Developer Agent Paper Track ](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper):**
    - Research Paper Track evaluating methodology, multi-agent decomposition, ablation studies, and empirical benchmarks.
    - Official Kaggle Submission Writeup: [GemmaDev-Sentinel Kaggle Writeup](https://kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1792194143339)
    - Local Paper Markdown: `docs/RESEARCH_PAPER.md` (3,000 words).
