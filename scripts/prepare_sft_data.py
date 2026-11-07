@@ -1,14 +1,20 @@
 """
 GemmaDev-Sentinel SFT Data Generator.
-Transforms benchmark tasks from tasks.jsonl into instruction-tuning conversation
+Transforms benchmark tasks from data/tasks.jsonl into instruction-tuning conversation
 trajectories formatted for Gemma 4 SFT / LoRA training.
 """
 
 import json
 from pathlib import Path
 
-TASKS_FILE = Path(__file__).resolve().parent / "tasks.jsonl"
-OUTPUT_FILE = Path(__file__).resolve().parent / "sft_dataset.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+TASKS_FILE = ROOT / "data" / "tasks.jsonl"
+if not TASKS_FILE.exists():
+    TASKS_FILE = ROOT / "tasks.jsonl"
+
+DATA_DIR = ROOT / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_FILE = DATA_DIR / "sft_dataset.jsonl"
 
 
 def build_system_message() -> str:

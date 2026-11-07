@@ -1,7 +1,7 @@
 """
 GemmaDev-Sentinel Local Benchmark Grader.
 Simulates Google DeepMind's Phase 2 Verification Sandbox (verify_task).
-Evaluates generated or reference patches against the benchmark test suites in tasks.jsonl.
+Evaluates generated or reference patches against the benchmark test suites in data/tasks.jsonl.
 """
 
 import json
@@ -10,7 +10,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-TASKS_FILE = Path(__file__).resolve().parent / "tasks.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+TASKS_FILE = ROOT / "data" / "tasks.jsonl"
+if not TASKS_FILE.exists():
+    TASKS_FILE = ROOT / "tasks.jsonl"
 
 
 def load_task(task_index: int = 0):

@@ -1,14 +1,17 @@
 """
 GemmaDev-Sentinel Task Simulation & Validation Engine.
 Simulates the harness prompt injection, extracts target symbols,
-and validates our TDD protocol against ground-truth benchmarks from tasks.jsonl.
+and validates our TDD protocol against ground-truth benchmarks from data/tasks.jsonl.
 """
 
 import json
 import sys
 from pathlib import Path
 
-TASKS_FILE = Path(__file__).resolve().parent / "tasks.jsonl"
+ROOT = Path(__file__).resolve().parent.parent
+TASKS_FILE = ROOT / "data" / "tasks.jsonl"
+if not TASKS_FILE.exists():
+    TASKS_FILE = ROOT / "tasks.jsonl"
 
 
 def load_task(task_index: int = 0):
@@ -82,7 +85,6 @@ def run_simulation(task_index: int = 0):
     # 1. Injected Prompt
     print("\n[STEP 1: INJECTED HARNESS PROMPT]")
     harness_prompt = simulate_harness_prompt(task)
-    # Print the first 12 lines of the prompt
     print("\n".join(harness_prompt.splitlines()[:15]))
     print("... (truncated prompt preview)")
 

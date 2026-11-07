@@ -1,21 +1,31 @@
 """
-Inspect tasks from tasks.jsonl.
+Inspect tasks from data/tasks.jsonl.
 Usage:
-    python inspect_task.py 0             # View the first task
-    python inspect_task.py --repo fastapi # View first fastapi task
-    python inspect_task.py --list        # List all available task IDs & repos
+    python sentinel_cli.py task 0             # View the first task
+    python sentinel_cli.py task --repo fastapi # View first fastapi task
+    python sentinel_cli.py list               # List all available task IDs & repos
 """
 
 import json
 import sys
 from pathlib import Path
 
-TASKS_FILE = Path(__file__).resolve().parent / "tasks.jsonl"
+# Fix Windows console UTF-8 encoding
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+ROOT = Path(__file__).resolve().parent.parent
+TASKS_FILE = ROOT / "data" / "tasks.jsonl"
+if not TASKS_FILE.exists():
+    TASKS_FILE = ROOT / "tasks.jsonl"
 
 
 def load_tasks():
     if not TASKS_FILE.exists():
-        print(f"Error: {TASKS_FILE} not found! Please place tasks.jsonl in the project root.")
+        print(f"Error: {TASKS_FILE} not found! Please place tasks.jsonl in data/ or root.")
         sys.exit(1)
     tasks = []
     with open(TASKS_FILE, "r", encoding="utf-8") as f:
@@ -53,9 +63,9 @@ def main():
     if not args or args[0] == "--help":
         print(f"Loaded {len(tasks)} tasks.")
         print("Usage:")
-        print("  python inspect_task.py <index>         (e.g. python inspect_task.py 0)")
-        print("  python inspect_task.py --list          (Lists all task IDs and repos)")
-        print("  python inspect_task.py --repo <name>   (e.g. python inspect_task.py --repo fastapi)")
+        print("  python sentinel_cli.py task <index>         (e.g. python sentinel_cli.py task 0)")
+        print("  python sentinel_cli.py list                 (Lists all task IDs and repos)")
+        print("  python sentinel_cli.py task --repo <name>   (e.g. python sentinel_cli.py task --repo fastapi)")
         return
 
     if args[0] == "--list":

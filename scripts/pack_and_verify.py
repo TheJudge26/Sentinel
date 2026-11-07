@@ -10,7 +10,8 @@ import zipfile
 from pathlib import Path
 import yaml
 
-ROOT_DIR = Path(__file__).resolve().parent
+# Root directory of the repository (parent of scripts/)
+ROOT_DIR = Path(__file__).resolve().parent.parent
 SUBMISSION_ZIP = ROOT_DIR / "submission.zip"
 
 ALLOWED_MODELS = {
@@ -68,7 +69,7 @@ def validate_agent():
 
     agent_yaml = ROOT_DIR / "agent.yaml"
     if not agent_yaml.exists():
-        raise FileNotFoundError("Missing required root 'agent.yaml'!")
+        raise FileNotFoundError(f"Missing required root 'agent.yaml' at {agent_yaml}!")
 
     # Verify root agent config
     agent_data = check_yaml_file(agent_yaml, ROOT_DIR)

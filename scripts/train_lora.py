@@ -7,10 +7,15 @@ Exports adapter weights to adapters/main_lora/ ready for the competition harness
 import os
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+
 # Competition Model Identifier
 MODEL_ID = "google/gemma-4-31b-it"  # or "google/gemma-4-12b-it"
-DATASET_PATH = Path(__file__).resolve().parent / "sft_dataset.jsonl"
-OUTPUT_DIR = Path(__file__).resolve().parent / "adapters" / "main_lora"
+DATASET_PATH = ROOT / "data" / "sft_dataset.jsonl"
+if not DATASET_PATH.exists():
+    DATASET_PATH = ROOT / "sft_dataset.jsonl"
+
+OUTPUT_DIR = ROOT / "adapters" / "main_lora"
 
 
 def train():
@@ -33,7 +38,7 @@ def train():
         return
 
     if not DATASET_PATH.exists():
-        print(f"\n[ERROR] Dataset not found! Run 'python prepare_sft_data.py' first.")
+        print(f"\n[ERROR] Dataset not found! Run 'python sentinel_cli.py sft' first.")
         return
 
     # 1. 4-bit Quantization Configuration (fits single GPU)

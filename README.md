@@ -17,22 +17,17 @@ GemmaDev-Sentinel decouples repository problem solving into two interlocking loo
 
 ---
 
-## Repository Structure
+## Clean Repository Structure
 
 ```text
 Sentinel/
 ├── agent.yaml                 # Root competition agent configuration manifest
 ├── eval_config.yaml           # Execution budget limits (timeouts, turns, tool calls)
-├── HARNESS_README.md          # Official Kaggle competitor technical guide
 ├── sentinel_cli.py            # Unified command-line interface for the entire agent
-├── pack_and_verify.py         # Google ADK compiler validator & submission.zip packager
-├── grade_patch.py             # Local Phase 2 verification sandbox and test grader
-├── inspect_task.py            # Benchmark task inspector for tasks.jsonl
-├── simulate_agent.py          # Session simulator for prompt injection testing
-├── prepare_sft_data.py        # SFT trajectory generator for LoRA instruction tuning
-├── train_lora.py              # PyTorch + PEFT QLoRA trainer for Gemma 4
-├── github_bot.py              # Autonomous GitHub REST API App (Issue -> PR)
-├── RESEARCH_PAPER.md          # 3,000-word paper for the Kaggle Paper Track
+├── README.md                  # Project documentation & architecture overview
+├── LICENSE                    # Apache 2.0 open-source license
+├── .gitignore, .env           # Environment configuration & credential protection
+│
 ├── configs/
 │   └── sampling.yaml          # Sampling temperature & 4096 thinking token budget
 ├── prompts/
@@ -44,9 +39,28 @@ Sentinel/
 │   ├── code_skeletonizer/     # AST context compressor for multi-thousand line files
 │   ├── syntax_linter/         # Millisecond AST and bytecode syntax validator
 │   └── diff_guard/            # Disqualification prevention & test revert guard
-└── sub_agents/
-    ├── code_analyzer.yaml     # Graph & symbol tracing sub-agent
-    └── patch_verifier.yaml    # Independent peer code reviewer sub-agent
+├── sub_agents/
+│   ├── code_analyzer.yaml     # Graph & symbol tracing sub-agent
+│   └── patch_verifier.yaml    # Independent peer code reviewer sub-agent
+│
+├── scripts/                   # Developer & Verification Tools
+│   ├── pack_and_verify.py     # Google ADK compiler validator & submission.zip packager
+│   ├── grade_patch.py         # Local Phase 2 verification sandbox and test grader
+│   ├── inspect_task.py        # Benchmark task inspector for data/tasks.jsonl
+│   ├── simulate_agent.py      # Session simulator for prompt injection testing
+│   ├── prepare_sft_data.py    # SFT trajectory generator for LoRA instruction tuning
+│   └── train_lora.py          # PyTorch + PEFT QLoRA trainer for Gemma 4
+│
+├── integrations/              # Production API Integrations
+│   └── github_bot.py          # Autonomous GitHub REST API App (Issue -> PR)
+│
+├── docs/                      # Research & Reference Documents
+│   ├── RESEARCH_PAPER.md      # 3,000-word paper for the Kaggle Paper Track
+│   └── HARNESS_README.md      # Official Kaggle competitor technical guide
+│
+└── data/                      # Benchmark Datasets
+    ├── tasks.jsonl            # 129 real-world SWE benchmark tasks
+    └── sft_dataset.jsonl      # 129 instruction-tuning conversational pairs
 ```
 
 ---
@@ -59,7 +73,7 @@ Sentinel includes a unified Command-Line Interface (`sentinel_cli.py`) for all o
 # Validate configuration and build submission.zip for Kaggle
 python sentinel_cli.py pack
 
-# Inspect a benchmark task from tasks.jsonl
+# Inspect a benchmark task from data/tasks.jsonl
 python sentinel_cli.py task 0
 
 # List all 129 available benchmark tasks
@@ -107,7 +121,7 @@ python sentinel_cli.py bot <owner/repo> <issue_number>
    - Package: `submission.zip` (compiled via `python sentinel_cli.py pack`).
    - Fully compliant with Google ADK declarative YAML specifications and 4x NVIDIA L4 GPU constraints.
 2. **Google - The Gemma 4 Developer Agent Paper Track ($35,000 Prize Pool):**
-   - Research Paper: `RESEARCH_PAPER.md` (3,000 words).
+   - Research Paper: `docs/RESEARCH_PAPER.md` (3,000 words).
    - Features comprehensive methodology, multi-agent decomposition, ablation studies, and empirical benchmarks.
 
 ---

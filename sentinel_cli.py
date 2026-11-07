@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+SCRIPTS_DIR = ROOT / "scripts"
+INTEGRATIONS_DIR = ROOT / "integrations"
 
 
 def print_banner():
@@ -28,7 +30,7 @@ Available Commands:
   sim <id>          Simulate full harness prompt injection for task <id>
   grade <id>        Grade reference or candidate patch against test_patch
   lint [file]       Run instant AST & syntax linter on modified files or [file]
-  sft               Generate LoRA instruction dataset (sft_dataset.jsonl)
+  sft               Generate LoRA instruction dataset (data/sft_dataset.jsonl)
   bot <repo> <id>   Run the autonomous GitHub bot on <repo> Issue #<id>
 
 Examples:
@@ -48,21 +50,21 @@ def main():
     cmd = sys.argv[1].lower()
 
     if cmd == "pack":
-        subprocess.run([sys.executable, str(ROOT / "pack_and_verify.py")])
+        subprocess.run([sys.executable, str(SCRIPTS_DIR / "pack_and_verify.py")])
 
     elif cmd == "task":
         idx = sys.argv[2] if len(sys.argv) > 2 else "0"
-        subprocess.run([sys.executable, str(ROOT / "inspect_task.py"), idx])
+        subprocess.run([sys.executable, str(SCRIPTS_DIR / "inspect_task.py"), idx])
 
     elif cmd == "list":
-        subprocess.run([sys.executable, str(ROOT / "inspect_task.py"), "--list"])
+        subprocess.run([sys.executable, str(SCRIPTS_DIR / "inspect_task.py"), "--list"])
 
     elif cmd == "sim":
         idx = sys.argv[2] if len(sys.argv) > 2 else "0"
-        subprocess.run([sys.executable, str(ROOT / "simulate_agent.py"), idx])
+        subprocess.run([sys.executable, str(SCRIPTS_DIR / "simulate_agent.py"), idx])
 
     elif cmd == "grade":
-        args = [sys.executable, str(ROOT / "grade_patch.py")] + sys.argv[2:]
+        args = [sys.executable, str(SCRIPTS_DIR / "grade_patch.py")] + sys.argv[2:]
         subprocess.run(args)
 
     elif cmd == "lint":
@@ -70,13 +72,13 @@ def main():
         subprocess.run(args)
 
     elif cmd == "sft":
-        subprocess.run([sys.executable, str(ROOT / "prepare_sft_data.py")])
+        subprocess.run([sys.executable, str(SCRIPTS_DIR / "prepare_sft_data.py")])
 
     elif cmd == "bot":
         if len(sys.argv) < 4:
             print("[ERROR] Usage: python sentinel_cli.py bot <owner/repo> <issue_number>")
             sys.exit(1)
-        args = [sys.executable, str(ROOT / "github_bot.py")] + sys.argv[2:]
+        args = [sys.executable, str(INTEGRATIONS_DIR / "github_bot.py")] + sys.argv[2:]
         subprocess.run(args)
 
     else:
